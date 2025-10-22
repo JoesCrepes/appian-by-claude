@@ -40,28 +40,74 @@ The `UserOnboarding.sail` interface provides a complete onboarding experience th
 
 ## Rule Inputs Required
 
-To use this interface, configure the following Rule Inputs (ri!):
+This interface uses a simplified map-based structure with only 2 rule inputs:
+
+### Primary Rule Inputs
 
 | Rule Input | Type | Required | Description |
 |------------|------|----------|-------------|
-| `ri!firstName` | Text | Yes | User's first name |
-| `ri!lastName` | Text | Yes | User's last name |
-| `ri!email` | Text | Yes | User's email address |
-| `ri!phoneNumber` | Text | No | User's phone number |
-| `ri!department` | Text | Yes | Selected department code |
-| `ri!jobTitle` | Text | Yes | Selected job title code |
-| `ri!startDate` | Date | Yes | Employment start date |
-| `ri!manager` | Integer/Text | Yes | Selected manager ID |
-| `ri!managerLabels` | Text Array | Yes | List of manager names for dropdown |
-| `ri!managerValues` | Any Type Array | Yes | List of manager IDs for dropdown |
-| `ri!language` | Text | Yes | Preferred language code |
-| `ri!timeZone` | Text | Yes | Selected time zone |
-| `ri!notificationPreferences` | Text Array | No | Selected notification types |
-| `ri!systemAccess` | Text Array | No | Selected systems for access |
-| `ri!accessNotes` | Text | No | Additional access notes |
-| `ri!agreements` | Text Array | Yes | Accepted agreements (must be all 4) |
-| `ri!saveDraft` | Boolean | No | Flag for save as draft action |
-| `ri!cancel` | Boolean | No | Flag for cancel action |
+| `ri!userData` | Map | Yes | Contains all user onboarding data as key-value pairs |
+| `ri!managerOptions` | Map | Yes | Contains manager dropdown options (labels and values arrays) |
+
+### userData Map Keys
+
+The `ri!userData` map should contain the following keys:
+
+| Key | Type | Required | Description |
+|-----|------|----------|-------------|
+| `firstName` | Text | Yes | User's first name |
+| `lastName` | Text | Yes | User's last name |
+| `email` | Text | Yes | User's email address |
+| `phoneNumber` | Text | No | User's phone number |
+| `department` | Text | Yes | Selected department code |
+| `jobTitle` | Text | Yes | Selected job title code |
+| `startDate` | Date | Yes | Employment start date |
+| `manager` | Integer/Text | Yes | Selected manager ID |
+| `language` | Text | Yes | Preferred language code |
+| `timeZone` | Text | Yes | Selected time zone |
+| `notificationPreferences` | Text Array | No | Selected notification types |
+| `systemAccess` | Text Array | No | Selected systems for access |
+| `accessNotes` | Text | No | Additional access notes |
+| `agreements` | Text Array | Yes | Accepted agreements (must be all 4) |
+| `saveDraft` | Boolean | No | Flag for save as draft action |
+| `cancel` | Boolean | No | Flag for cancel action |
+
+### managerOptions Map Keys
+
+The `ri!managerOptions` map should contain:
+
+| Key | Type | Required | Description |
+|-----|------|----------|-------------|
+| `labels` | Text Array | Yes | List of manager names for dropdown display |
+| `values` | Any Type Array | Yes | List of manager IDs corresponding to labels |
+
+### Example Initialization
+
+```
+ri!userData: a!map(
+  firstName: null,
+  lastName: null,
+  email: null,
+  phoneNumber: null,
+  department: null,
+  jobTitle: null,
+  startDate: null,
+  manager: null,
+  language: null,
+  timeZone: null,
+  notificationPreferences: {},
+  systemAccess: {},
+  accessNotes: null,
+  agreements: {},
+  saveDraft: false,
+  cancel: false
+)
+
+ri!managerOptions: a!map(
+  labels: {"John Smith", "Jane Doe", "Bob Johnson"},
+  values: {1, 2, 3}
+)
+```
 
 ## Validation Rules
 
@@ -84,13 +130,36 @@ To integrate this interface into your Appian application:
 
 1. Import the `UserOnboarding.sail` file into your Appian environment
 2. Create a corresponding process model to handle the submitted data
-3. Configure the `ri!managerLabels` and `ri!managerValues` from your user directory
-4. Set up database tables or CDTs to store the onboarding information
-5. Create follow-up processes for:
+3. Initialize the process variables:
+   - `pv!userData` as Map (Any Type)
+   - `pv!managerOptions` as Map (Any Type)
+4. Populate `pv!managerOptions` from your user directory:
+   ```
+   pv!managerOptions: a!map(
+     labels: /* Query manager names */,
+     values: /* Query manager IDs */
+   )
+   ```
+5. Pass the map variables to the interface as rule inputs
+6. After form submission, access all user data through `pv!userData`:
+   - `pv!userData.firstName`
+   - `pv!userData.email`
+   - `pv!userData.department`
+   - etc.
+7. Set up database tables or CDTs to store the onboarding information
+8. Create follow-up processes for:
    - Account creation
    - System access provisioning
    - Manager notifications
    - Welcome email sending
+
+### Benefits of Map-Based Approach
+
+- **Simplified interface definition**: Only 2 rule inputs instead of 18+
+- **Easier data passing**: Pass entire userData map to process models and integrations
+- **Better maintainability**: Add new fields without changing interface signature
+- **Cleaner code**: All related data grouped in a single structure
+- **Flexible integration**: Easy to serialize and deserialize for external systems
 
 ## Customization
 

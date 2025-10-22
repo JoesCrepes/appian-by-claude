@@ -3,6 +3,10 @@
  *
  * This interface provides a comprehensive onboarding experience for new users.
  * It collects essential user information, department details, and system preferences.
+ *
+ * Rule Inputs:
+ *   - ri!userData (Map): Contains all user onboarding data with keys for each field
+ *   - ri!managerOptions (Map): Contains managerLabels and managerValues arrays
  */
 
 a!formLayout(
@@ -38,12 +42,12 @@ a!formLayout(
               contents: {
                 a!textField(
                   label: "First Name",
-                  value: ri!firstName,
-                  saveInto: ri!firstName,
+                  value: ri!userData.firstName,
+                  saveInto: a!save(ri!userData.firstName, save!value),
                   required: true,
                   validations: {
                     if(
-                      len(ri!firstName) < 2,
+                      len(ri!userData.firstName) < 2,
                       "First name must be at least 2 characters",
                       null
                     )
@@ -55,12 +59,12 @@ a!formLayout(
               contents: {
                 a!textField(
                   label: "Last Name",
-                  value: ri!lastName,
-                  saveInto: ri!lastName,
+                  value: ri!userData.lastName,
+                  saveInto: a!save(ri!userData.lastName, save!value),
                   required: true,
                   validations: {
                     if(
-                      len(ri!lastName) < 2,
+                      len(ri!userData.lastName) < 2,
                       "Last name must be at least 2 characters",
                       null
                     )
@@ -72,12 +76,12 @@ a!formLayout(
         ),
         a!textField(
           label: "Email Address",
-          value: ri!email,
-          saveInto: ri!email,
+          value: ri!userData.email,
+          saveInto: a!save(ri!userData.email, save!value),
           required: true,
           validations: {
             if(
-              not(regexmatch("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$", ri!email)),
+              not(regexmatch("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$", ri!userData.email)),
               "Please enter a valid email address",
               null
             )
@@ -86,8 +90,8 @@ a!formLayout(
         ),
         a!textField(
           label: "Phone Number",
-          value: ri!phoneNumber,
-          saveInto: ri!phoneNumber,
+          value: ri!userData.phoneNumber,
+          saveInto: a!save(ri!userData.phoneNumber, save!value),
           placeholder: "+1 (555) 123-4567"
         )
       }
@@ -119,8 +123,8 @@ a!formLayout(
             "SUPPORT",
             "OPS"
           },
-          value: ri!department,
-          saveInto: ri!department,
+          value: ri!userData.department,
+          saveInto: a!save(ri!userData.department, save!value),
           required: true,
           placeholder: "-- Select Department --"
         ),
@@ -152,21 +156,21 @@ a!formLayout(
             "SUP_SPEC",
             "OPS_MGR"
           },
-          value: ri!jobTitle,
-          saveInto: ri!jobTitle,
+          value: ri!userData.jobTitle,
+          saveInto: a!save(ri!userData.jobTitle, save!value),
           required: true,
           placeholder: "-- Select Job Title --"
         ),
         a!dateField(
           label: "Start Date",
-          value: ri!startDate,
-          saveInto: ri!startDate,
+          value: ri!userData.startDate,
+          saveInto: a!save(ri!userData.startDate, save!value),
           required: true,
           validations: {
             if(
               or(
-                isnull(ri!startDate),
-                ri!startDate < today()
+                isnull(ri!userData.startDate),
+                ri!userData.startDate < today()
               ),
               "Start date should be today or a future date",
               null
@@ -175,10 +179,10 @@ a!formLayout(
         ),
         a!dropdownField(
           label: "Manager",
-          choiceLabels: ri!managerLabels,
-          choiceValues: ri!managerValues,
-          value: ri!manager,
-          saveInto: ri!manager,
+          choiceLabels: ri!managerOptions.labels,
+          choiceValues: ri!managerOptions.values,
+          value: ri!userData.manager,
+          saveInto: a!save(ri!userData.manager, save!value),
           required: true,
           placeholder: "-- Select Manager --"
         )
@@ -207,8 +211,8 @@ a!formLayout(
             "zh",
             "ja"
           },
-          value: ri!language,
-          saveInto: ri!language,
+          value: ri!userData.language,
+          saveInto: a!save(ri!userData.language, save!value),
           required: true,
           placeholder: "-- Select Language --"
         ),
@@ -230,8 +234,8 @@ a!formLayout(
             "Europe/London",
             "Europe/Paris"
           },
-          value: ri!timeZone,
-          saveInto: ri!timeZone,
+          value: ri!userData.timeZone,
+          saveInto: a!save(ri!userData.timeZone, save!value),
           required: true,
           placeholder: "-- Select Time Zone --"
         ),
@@ -249,8 +253,8 @@ a!formLayout(
             "MOBILE_PUSH",
             "DAILY_DIGEST"
           },
-          value: ri!notificationPreferences,
-          saveInto: ri!notificationPreferences
+          value: ri!userData.notificationPreferences,
+          saveInto: a!save(ri!userData.notificationPreferences, save!value)
         )
       }
     ),
@@ -277,14 +281,14 @@ a!formLayout(
             "FIN_SYS",
             "SUPPORT"
           },
-          value: ri!systemAccess,
-          saveInto: ri!systemAccess,
+          value: ri!userData.systemAccess,
+          saveInto: a!save(ri!userData.systemAccess, save!value),
           helpTooltip: "Select all systems this user needs access to"
         ),
         a!paragraphField(
           label: "Additional Access Notes",
-          value: ri!accessNotes,
-          saveInto: ri!accessNotes,
+          value: ri!userData.accessNotes,
+          saveInto: a!save(ri!userData.accessNotes, save!value),
           placeholder: "Any special access requirements or notes...",
           height: "SHORT"
         )
@@ -309,12 +313,12 @@ a!formLayout(
             "CODE_CONDUCT",
             "SECURITY"
           },
-          value: ri!agreements,
-          saveInto: ri!agreements,
+          value: ri!userData.agreements,
+          saveInto: a!save(ri!userData.agreements, save!value),
           required: true,
           validations: {
             if(
-              length(ri!agreements) < 4,
+              length(ri!userData.agreements) < 4,
               "All acknowledgments must be accepted to proceed",
               null
             )
@@ -333,32 +337,32 @@ a!formLayout(
         a!richTextItem(
           text: if(
             and(
-              not(isnull(ri!firstName)),
-              not(isnull(ri!lastName)),
-              not(isnull(ri!email)),
-              not(isnull(ri!department)),
-              not(isnull(ri!jobTitle)),
-              not(isnull(ri!startDate)),
-              not(isnull(ri!manager)),
-              not(isnull(ri!language)),
-              not(isnull(ri!timeZone)),
-              length(ri!agreements) = 4
+              not(isnull(ri!userData.firstName)),
+              not(isnull(ri!userData.lastName)),
+              not(isnull(ri!userData.email)),
+              not(isnull(ri!userData.department)),
+              not(isnull(ri!userData.jobTitle)),
+              not(isnull(ri!userData.startDate)),
+              not(isnull(ri!userData.manager)),
+              not(isnull(ri!userData.language)),
+              not(isnull(ri!userData.timeZone)),
+              length(ri!userData.agreements) = 4
             ),
             "100% - Ready to Submit!",
             concat(
               text(
                 round(
                   (
-                    if(not(isnull(ri!firstName)), 10, 0) +
-                    if(not(isnull(ri!lastName)), 10, 0) +
-                    if(not(isnull(ri!email)), 10, 0) +
-                    if(not(isnull(ri!department)), 15, 0) +
-                    if(not(isnull(ri!jobTitle)), 15, 0) +
-                    if(not(isnull(ri!startDate)), 10, 0) +
-                    if(not(isnull(ri!manager)), 10, 0) +
-                    if(not(isnull(ri!language)), 10, 0) +
-                    if(not(isnull(ri!timeZone)), 10, 0) +
-                    if(length(ri!agreements) = 4, 10, 0)
+                    if(not(isnull(ri!userData.firstName)), 10, 0) +
+                    if(not(isnull(ri!userData.lastName)), 10, 0) +
+                    if(not(isnull(ri!userData.email)), 10, 0) +
+                    if(not(isnull(ri!userData.department)), 15, 0) +
+                    if(not(isnull(ri!userData.jobTitle)), 15, 0) +
+                    if(not(isnull(ri!userData.startDate)), 10, 0) +
+                    if(not(isnull(ri!userData.manager)), 10, 0) +
+                    if(not(isnull(ri!userData.language)), 10, 0) +
+                    if(not(isnull(ri!userData.timeZone)), 10, 0) +
+                    if(length(ri!userData.agreements) = 4, 10, 0)
                   ),
                   0
                 ),
@@ -369,16 +373,16 @@ a!formLayout(
           ),
           color: if(
             and(
-              not(isnull(ri!firstName)),
-              not(isnull(ri!lastName)),
-              not(isnull(ri!email)),
-              not(isnull(ri!department)),
-              not(isnull(ri!jobTitle)),
-              not(isnull(ri!startDate)),
-              not(isnull(ri!manager)),
-              not(isnull(ri!language)),
-              not(isnull(ri!timeZone)),
-              length(ri!agreements) = 4
+              not(isnull(ri!userData.firstName)),
+              not(isnull(ri!userData.lastName)),
+              not(isnull(ri!userData.email)),
+              not(isnull(ri!userData.department)),
+              not(isnull(ri!userData.jobTitle)),
+              not(isnull(ri!userData.startDate)),
+              not(isnull(ri!userData.manager)),
+              not(isnull(ri!userData.language)),
+              not(isnull(ri!userData.timeZone)),
+              length(ri!userData.agreements) = 4
             ),
             "POSITIVE",
             "SECONDARY"
@@ -400,7 +404,7 @@ a!formLayout(
       a!buttonWidget(
         label: "Save as Draft",
         value: true,
-        saveInto: ri!saveDraft,
+        saveInto: a!save(ri!userData.saveDraft, save!value),
         submit: true,
         style: "NORMAL",
         validate: false
@@ -408,7 +412,7 @@ a!formLayout(
       a!buttonWidget(
         label: "Cancel",
         value: true,
-        saveInto: ri!cancel,
+        saveInto: a!save(ri!userData.cancel, save!value),
         submit: true,
         style: "NORMAL",
         validate: false
