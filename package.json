@@ -1,0 +1,17 @@
+{
+  "name": "appian-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Appian Assistant - Full Stack Application",
+  "scripts": {
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\" --names \"backend,frontend\" --prefix-colors \"blue,green\" --kill-others-on-fail",
+    "start:backend": ".venv\\Scripts\\uvicorn.exe appian_assistant.api.main:app --reload --port 8000",
+    "start:frontend": "cd frontend && npm start",
+    "install:all": "npm install && cd frontend && npm install",
+    "build:frontend": "cd frontend && npm run build",
+    "test:frontend": "cd frontend && npm test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

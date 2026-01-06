@@ -129,6 +129,23 @@ GET    /                       # API info
 
 ### Starting Both Services
 
+#### Option 1: Single Terminal (Recommended)
+
+From the project root, run:
+
+```bash
+npm start
+```
+
+This will start both the backend and frontend services concurrently in a single terminal with colored output.
+
+**Note:** Make sure you have:
+1. Installed dependencies: `npm install` (root) and `cd frontend && npm install`
+2. Activated your Python virtual environment before running `npm start`
+3. Configured your `.env` file with API keys
+
+#### Option 2: Separate Terminals
+
 **Terminal 1 (Backend):**
 ```bash
 uvicorn appian_assistant.api.main:app --reload --port 8000
@@ -138,6 +155,18 @@ uvicorn appian_assistant.api.main:app --reload --port 8000
 ```bash
 cd frontend
 npm start
+```
+
+#### Option 3: Quick Start Scripts
+
+**Windows:**
+```bash
+.\start-web.bat
+```
+
+**Linux/Mac:**
+```bash
+./start-web.sh
 ```
 
 **Access:** Open your browser to `http://localhost:3000`
