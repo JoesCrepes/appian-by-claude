@@ -1,6 +1,116 @@
-# User Onboarding SAIL Interface
+# AI-Powered Appian Development Assistant
 
-This repository contains a comprehensive SAIL interface for onboarding new users in Appian.
+This repository contains a functional prototype of an AI-powered system for automating Appian application development through natural language task assignment.
+
+**⚠️ This is a PROTOTYPE** - See [PROTOTYPE_README.md](PROTOTYPE_README.md) for full documentation.
+
+## What is this?
+
+An intelligent assistant that:
+- Accepts natural language descriptions of Appian development tasks
+- Generates production-ready SAIL code using LLM and curated component patterns
+- Creates properly formatted XML for Appian objects
+- Manages dependencies and deployment orchestration
+- Provides human review gates for safety
+
+## Example Usage
+
+### CLI Mode
+
+```bash
+# Install and configure
+pip install -e .
+cp .env.example .env  # Add your Anthropic/OpenAI API key
+
+# Start interactive mode
+appian-assistant interactive
+
+# Enter tasks like:
+Create an interface called "Customer Dashboard" with KPI cards showing
+revenue, orders, and customer satisfaction
+```
+
+### Web Interface (NEW!)
+
+```bash
+# Terminal 1: Start backend
+pip install -r requirements-web.txt
+uvicorn appian_assistant.api.main:app --reload
+
+# Terminal 2: Start frontend
+cd frontend
+npm install
+npm start
+
+# Open browser to http://localhost:3000
+```
+
+See [WEB_README.md](WEB_README.md) for complete web interface documentation.
+
+The system will:
+1. Parse your requirements
+2. Match to relevant component patterns
+3. Generate SAIL code using LLM
+4. Create properly formatted Appian XML
+5. Show you the result for review
+6. Deploy (or simulate in dry-run mode)
+
+## Key Features
+
+✅ Natural language task processing
+✅ LLM-powered SAIL code generation
+✅ Component pattern library for consistent designs
+✅ XML template system for Appian 25.3
+✅ Architecture index for metadata management
+✅ UUID management and dependency tracking
+✅ Human review workflow
+✅ Dry-run mode for safe testing
+✅ CLI with interactive mode
+✅ **Web application interface** with React frontend (NEW!)
+
+## Quick Start
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+pip install -e .
+
+# 2. Configure
+cp .env.example .env
+# Add your ANTHROPIC_API_KEY or OPENAI_API_KEY to .env
+
+# 3. Initialize
+appian-assistant init
+
+# 4. Try the demo
+python examples/demo.py
+
+# 5. Use interactively
+appian-assistant interactive
+```
+
+## Repository Contents
+
+- **`src/appian_assistant/`** - Main application code
+- **`templates/v25.3/`** - XML templates for Appian objects
+- **`component-library/`** - SAIL component patterns and design guidelines
+- **`examples/`** - Example tasks and demonstration scripts
+- **`planning/`** - Proposal documents and architecture design
+- **`UserOnboarding.sail`** - Example SAIL interface (pre-existing)
+
+## Documentation
+
+- **[PROTOTYPE_README.md](PROTOTYPE_README.md)** - Complete prototype documentation
+- **[WEB_README.md](WEB_README.md)** - Web application setup and usage (NEW!)
+- **[planning/proposal_v1.md](planning/proposal_v1.md)** - Original proposal and architecture
+- **[examples/example_tasks.md](examples/example_tasks.md)** - Example tasks to try
+- **[DEVELOPMENT.md](DEVELOPMENT.md)** - Developer guide
+
+---
+
+## Original: User Onboarding SAIL Interface
+
+This repository also contains a comprehensive SAIL interface for onboarding new users in Appian (see [UserOnboarding.sail](UserOnboarding.sail)).
 
 ## Overview
 

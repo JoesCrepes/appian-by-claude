@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<expressionRule xmlns="http://www.appian.com/ae/types/2009"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="http://www.appian.com/ae/types/2009 https://www.appian.com/schemas/2009/expressionRule.xsd">
+  <uuid>{{ uuid }}</uuid>
+  <name>{{ name }}</name>
+  <description>{{ description|xml_escape }}</description>
+  <parentUuid>{{ parent_uuid|default('') }}</parentUuid>
+
+  <properties>
+    <roleMaps />
+    <visibility>
+      <hide>false</hide>
+    </visibility>
+  </properties>
+
+  <definition>
+    <![CDATA[
+{{ expression_code }}
+    ]]>
+  </definition>
+
+  <ruleInputs>
+    {% if rule_inputs %}
+    {% for input in rule_inputs %}
+    <ruleInput>
+      <name>{{ input.name }}</name>
+      <type>{{ input.type }}</type>
+      <multiple>{{ input.multiple|default(false)|lower }}</multiple>
+      <required>{{ input.required|default(false)|lower }}</required>
+      {% if input.description %}
+      <description>{{ input.description|xml_escape }}</description>
+      {% endif %}
+    </ruleInput>
+    {% endfor %}
+    {% endif %}
+  </ruleInputs>
+
+  <createdBy>{{ created_by|default('system') }}</createdBy>
+  <createdDate>{{ created_date }}</createdDate>
+  <modifiedBy>{{ modified_by|default(created_by)|default('system') }}</modifiedBy>
+  <modifiedDate>{{ modified_date }}</modifiedDate>
+</expressionRule>

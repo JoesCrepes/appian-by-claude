@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<constant xmlns="http://www.appian.com/ae/types/2009"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://www.appian.com/ae/types/2009 https://www.appian.com/schemas/2009/constant.xsd">
+  <uuid>{{ uuid }}</uuid>
+  <name>{{ name }}</name>
+  <description>{{ description|xml_escape }}</description>
+  <parentUuid>{{ parent_uuid|default('') }}</parentUuid>
+
+  <properties>
+    <roleMaps />
+    <visibility>
+      <hide>false</hide>
+    </visibility>
+  </properties>
+
+  <dataType>{{ data_type }}</dataType>
+  <value>
+    <![CDATA[
+{{ value }}
+    ]]>
+  </value>
+
+  <createdBy>{{ created_by|default('system') }}</createdBy>
+  <createdDate>{{ created_date }}</createdDate>
+  <modifiedBy>{{ modified_by|default(created_by)|default('system') }}</modifiedBy>
+  <modifiedDate>{{ modified_date }}</modifiedDate>
+</constant>
